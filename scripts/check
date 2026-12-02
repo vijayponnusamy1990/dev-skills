@@ -6,3 +6,4 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python3 scripts/check_repo.py
 bash -n scripts/check scripts/install
 python3 -m unittest discover -s scripts/tests -q
+python3 -m unittest discover -s skills/html-doc/tests -q

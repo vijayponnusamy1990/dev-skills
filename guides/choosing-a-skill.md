@@ -10,6 +10,7 @@ Most features start with `spec`, then `task-to-pr`. Add other skills when they i
 | One costly decision recorded | [`adr`](../skills/adr/SKILL.md) | `docs/adr/NNNN-<slug>.md` |
 | Security risks found before building | [`threat-model`](../skills/threat-model/SKILL.md) | `docs/<feature-slug>/threat-model.md` |
 | A proposal challenged before code | [`architecture-review`](../skills/architecture-review/SKILL.md) | Findings and verdict |
+| A Markdown doc rendered as HTML with diagrams | [`html-doc`](../skills/html-doc/SKILL.md) | Standalone `.html` file |
 | Work split into PR-sized tasks | [`plan`](../skills/plan/SKILL.md) | Slices in chat, or tracker tickets |
 | A task delivered as a passing PR | [`task-to-pr`](../skills/task-to-pr/SKILL.md) | Open PR with tests, review, and CI |
 | A good PR description | [`pr`](../skills/pr/SKILL.md) | PR with proof and risk |

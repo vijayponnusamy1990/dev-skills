@@ -1,0 +1,13 @@
+description = "Convert a Markdown document with diagrams to standalone HTML. Usage: /sdlc:html-doc <Markdown file and optional output path>"
+prompt = """
+The user explicitly selected the Dev Skills `html-doc` workflow.
+
+Activate the `html-doc` skill and follow its SKILL.md exactly. If skill activation is
+unavailable, read `skills/html-doc/SKILL.md` from the dev-skills extension directory and
+follow it. Follow the Dev Skills policy in GEMINI.md.
+
+Target: {{args}}
+
+If the target is empty, infer it from the conversation and the current branch, and say
+what you chose before starting.
+"""

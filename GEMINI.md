@@ -52,6 +52,7 @@ Write in plain, simplified technical English for a new teammate who must underst
 | Design | `adr` | `docs/adr/NNNN-<slug>.md` ready for review |
 | Design | `threat-model` | `docs/<feature-slug>/threat-model.md` with mitigations mapped to checks |
 | Design | `architecture-review` | Findings and a verdict, no code |
+| Design | `html-doc` | A standalone HTML reading view with rendered diagrams |
 | Plan | `plan` | Ordered vertical slices in chat or tracker tickets |
 | Build | `task-to-pr` | A tested, independently reviewed, open pull request |
 | Build | `pr` | An opened or updated pull request description |

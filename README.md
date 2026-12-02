@@ -100,6 +100,7 @@ Skip any stage the work does not need. A small, clear fix can go straight to Bui
 | [`/sdlc:adr`](skills/adr/SKILL.md) | One decision is costly to reverse | A numbered ADR with options and consequences |
 | [`/sdlc:threat-model`](skills/threat-model/SKILL.md) | A feature crosses a trust boundary | STRIDE threats with mitigations tied to checks |
 | [`/sdlc:architecture-review`](skills/architecture-review/SKILL.md) | A design choice is costly to get wrong | Findings and a verdict before any code |
+| [`/sdlc:html-doc`](skills/html-doc/SKILL.md) | You want to share a Markdown doc as a web page | Standalone HTML with rendered Mermaid and SVG diagrams |
 
 ### Plan
 
