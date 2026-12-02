@@ -1,0 +1,13 @@
+description = "Deliver a task as a tested, reviewed, open pull request. Usage: /sdlc:task-to-pr <spec, task, issue, or PR; add 'and merge it' to authorize merge>"
+prompt = """
+The user explicitly selected the Dev Skills `task-to-pr` workflow.
+
+Activate the `task-to-pr` skill and follow its SKILL.md exactly. If skill activation is
+unavailable, read `skills/task-to-pr/SKILL.md` from the dev-skills extension directory and
+follow it. Follow the Dev Skills policy in GEMINI.md.
+
+Target: {{args}}
+
+If the target is empty, infer it from the conversation and the current branch, and say
+what you chose before starting.
+"""

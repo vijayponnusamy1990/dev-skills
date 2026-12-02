@@ -1,0 +1,13 @@
+description = "Simplify code without changing behavior. Usage: /sdlc:improve <code, files, diff, branch, or module>"
+prompt = """
+The user explicitly selected the Dev Skills `improve` workflow.
+
+Activate the `improve` skill and follow its SKILL.md exactly. If skill activation is
+unavailable, read `skills/improve/SKILL.md` from the dev-skills extension directory and
+follow it. Follow the Dev Skills policy in GEMINI.md.
+
+Target: {{args}}
+
+If the target is empty, infer it from the conversation and the current branch, and say
+what you chose before starting.
+"""

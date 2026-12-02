@@ -1,0 +1,6 @@
+{
+  "name": "dev-skills",
+  "version": "0.1.0",
+  "description": "Senior engineering habits for Gemini across the whole SDLC: requirements, design, planning, build, verification, release, and operations.",
+  "contextFileName": "GEMINI.md"
+}

@@ -1,0 +1,13 @@
+description = "Open or tighten a pull request from the branch diff. Usage: /sdlc:pr <branch, base, issue, or PR>"
+prompt = """
+The user explicitly selected the Dev Skills `pr` workflow.
+
+Activate the `pr` skill and follow its SKILL.md exactly. If skill activation is
+unavailable, read `skills/pr/SKILL.md` from the dev-skills extension directory and
+follow it. Follow the Dev Skills policy in GEMINI.md.
+
+Target: {{args}}
+
+If the target is empty, infer it from the conversation and the current branch, and say
+what you chose before starting.
+"""
