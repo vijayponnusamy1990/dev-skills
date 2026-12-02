@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Link Dev Skills into a skills directory without the extension.
+#
+#   scripts/install --user                      -> ~/.gemini/skills/
+#   scripts/install --project <repo>            -> <repo>/.gemini/skills/
+#   scripts/install --project <repo> --agents   -> <repo>/.agents/skills/ (Antigravity)
+#
+# Existing entries with the same name are left alone and reported.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+target=""
+folder=".gemini"
+
+usage() {
+  sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
+  exit 1
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --user) target="$HOME"; shift ;;
+    --project) [[ $# -ge 2 ]] || usage; target="$(cd "$2" && pwd)"; shift 2 ;;
+    --agents) folder=".agents"; shift ;;
+    -h|--help) usage ;;
+    *) echo "Unknown option: $1" >&2; usage ;;
+  esac
+done
+
+[[ -n "$target" ]] || usage
+
+dest="$target/$folder/skills"
+mkdir -p "$dest"
+
+for skill in "$root"/skills/*/; do
+  name="$(basename "$skill")"
+  link="$dest/$name"
+  if [[ -e "$link" || -L "$link" ]]; then
+    echo "skip   $name (already exists at $link)"
+    continue
+  fi
+  ln -s "${skill%/}" "$link"
+  echo "linked $name -> $link"
+done
+
+echo "Done. Skills are in $dest"
