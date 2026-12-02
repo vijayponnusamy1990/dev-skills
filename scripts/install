@@ -1,46 +1,75 @@
 #!/usr/bin/env bash
-# Link Dev Skills into a skills directory without the extension.
+# Link Dev Skills (and /sdlc:* commands for Gemini CLI) without the extension.
 #
-#   scripts/install --user                      -> ~/.gemini/skills/
-#   scripts/install --project <repo>            -> <repo>/.gemini/skills/
-#   scripts/install --project <repo> --agents   -> <repo>/.agents/skills/ (Antigravity)
+#   scripts/install --user                      -> ~/.gemini/skills/ and ~/.gemini/commands/sdlc/
+#   scripts/install --user --agents             -> ~/.gemini/config/skills/ (Antigravity, global)
+#   scripts/install --project <repo>            -> <repo>/.gemini/skills/ and <repo>/.gemini/commands/sdlc/
+#   scripts/install --project <repo> --agents   -> <repo>/.agents/skills/ (Antigravity, project)
 #
 # Existing entries with the same name are left alone and reported.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+scope=""
 target=""
-folder=".gemini"
+agents=false
 
 usage() {
-  sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
   exit 1
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --user) target="$HOME"; shift ;;
-    --project) [[ $# -ge 2 ]] || usage; target="$(cd "$2" && pwd)"; shift 2 ;;
-    --agents) folder=".agents"; shift ;;
+    --user) scope="user"; target="$HOME"; shift ;;
+    --project) [[ $# -ge 2 ]] || usage; scope="project"; target="$(cd "$2" && pwd)"; shift 2 ;;
+    --agents) agents=true; shift ;;
     -h|--help) usage ;;
     *) echo "Unknown option: $1" >&2; usage ;;
   esac
 done
 
-[[ -n "$target" ]] || usage
+[[ -n "$scope" ]] || usage
 
-dest="$target/$folder/skills"
-mkdir -p "$dest"
+if [[ "$agents" == true ]]; then
+  if [[ "$scope" == "user" ]]; then
+    skills_dest="$target/.gemini/config/skills"
+  else
+    skills_dest="$target/.agents/skills"
+  fi
+else
+  skills_dest="$target/.gemini/skills"
+fi
+
+mkdir -p "$skills_dest"
 
 for skill in "$root"/skills/*/; do
   name="$(basename "$skill")"
-  link="$dest/$name"
+  link="$skills_dest/$name"
   if [[ -e "$link" || -L "$link" ]]; then
-    echo "skip   $name (already exists at $link)"
+    echo "skip   skill $name (already exists at $link)"
     continue
   fi
   ln -s "${skill%/}" "$link"
-  echo "linked $name -> $link"
+  echo "linked skill $name -> $link"
 done
 
-echo "Done. Skills are in $dest"
+if [[ "$agents" == false ]]; then
+  commands_dest="$target/.gemini/commands/sdlc"
+  mkdir -p "$commands_dest"
+
+  for cmd in "$root"/commands/sdlc/*.toml; do
+    name="$(basename "$cmd")"
+    link="$commands_dest/$name"
+    if [[ -e "$link" || -L "$link" ]]; then
+      echo "skip   command $name (already exists at $link)"
+      continue
+    fi
+    ln -s "$cmd" "$link"
+    echo "linked command $name -> $link"
+  done
+
+  echo "Done. Skills are in $skills_dest and commands are in $commands_dest"
+else
+  echo "Done. Skills are in $skills_dest"
+fi

@@ -158,9 +158,10 @@ Agents never merge, release, deploy, or change production unless you ask for tha
 | Target | How |
 |---|---|
 | Gemini CLI, all projects | `gemini extensions install <path-or-git-url>` (skills, `/sdlc:*` commands, and `GEMINI.md` policy) |
-| Gemini CLI, skills only | `./scripts/install --user` links each skill into `~/.gemini/skills/` |
-| One project | `./scripts/install --project <repo>` links each skill into `<repo>/.gemini/skills/` |
-| Antigravity | `./scripts/install --project <repo> --agents` links each skill into `<repo>/.agents/skills/` |
+| Gemini CLI, user symlinks | `./scripts/install --user` links skills into `~/.gemini/skills/` and commands into `~/.gemini/commands/sdlc/` |
+| One project | `./scripts/install --project <repo>` links skills into `<repo>/.gemini/skills/` and commands into `<repo>/.gemini/commands/sdlc/` |
+| Antigravity, all projects | `./scripts/install --user --agents` links each skill into `~/.gemini/config/skills/` |
+| Antigravity, one project | `./scripts/install --project <repo> --agents` links each skill into `<repo>/.agents/skills/` |
 
 Skills follow the open Agent Skills format (`SKILL.md` with `name` and `description`), so the same folders also work in other agents that read it.
 
